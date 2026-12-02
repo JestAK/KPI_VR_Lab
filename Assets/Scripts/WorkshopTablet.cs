@@ -24,6 +24,17 @@ public class WorkshopTablet : MonoBehaviour
     private bool quizPassed = false;
     private bool shiftStarted = false;
 
+    private void OnEnable()
+    {
+        UserTablet.WorkerNameSaved += UpdateWelcomeText;
+        UpdateWelcomeText();
+    }
+
+    private void OnDisable()
+    {
+        UserTablet.WorkerNameSaved -= UpdateWelcomeText;
+    }
+
     private void Start()
     {
         ResetTablet();

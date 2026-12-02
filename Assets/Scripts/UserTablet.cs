@@ -4,6 +4,8 @@ using TMPro;
 
 public class UserTablet : MonoBehaviour
 {
+    public static event System.Action WorkerNameSaved;
+
     [SerializeField] private GameObject tablet;
     [SerializeField] private Transform head;
     [SerializeField] private float distance = 0.65f;
@@ -59,5 +61,6 @@ public class UserTablet : MonoBehaviour
     {
         PlayerPrefs.SetString("WorkerName", nameInput.text);
         PlayerPrefs.Save();
+        WorkerNameSaved?.Invoke();
     }
 }
